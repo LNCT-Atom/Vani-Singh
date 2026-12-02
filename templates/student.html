@@ -1,0 +1,43 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Registration | Niyukti{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2>Student Registration</h2>
+    <p>Enter your details to register on Niyukti.</p>
+
+    <form action="/student/upload" method="get">
+
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <label>Enrollment Number</label>
+        <input type="text" name="enrollment" placeholder="Enter enrollment number" required>
+
+        <label>Branch</label>
+        <select name="branch" required>
+           <option value="">Select Branch</option>
+           {% for code, label in branches %}
+           <option value="{{ code }}">{{ label }}</option>
+            {% endfor %}
+        </select>
+
+        <label>College</label>
+        <input type="text" name="college" placeholder="Enter college name" required>
+
+        <label>Course</label>
+        <input type="text" name="course" placeholder="e.g. B.Tech" required>
+
+        <label>CGPA</label>
+        <input type="number" name="cgpa" step="0.01" min="0" max="10"
+               placeholder="Enter CGPA" required>
+
+        <button type="submit" class="btn">Continue</button>
+
+    </form>
+</div>
+
+{% endblock %}
